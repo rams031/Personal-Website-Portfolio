@@ -9,7 +9,7 @@
         content="Patrick Mahinay - Software Engineer with a Bachelor's degree in Information Technology. Explore my skills and expertise in software development.">
     <meta name="robots" content="follow, index">
     <title>Patrick Mahinay</title>
-    <link rel="icon" href="./../assets/pg-logo.png" type="image/x-icon">
+    <link rel="icon" href="./assets/pg-logo.png" type="image/png">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.12.3/dist/cdn.min.js"></script>
@@ -40,7 +40,6 @@
     <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="https://unpkg.com/flowbite@1.4.1/dist/flowbite.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-    <title>Document</title>
 </head>
 
 <body>
@@ -68,41 +67,39 @@
                                 class="hover:bg-navtext hover:text-white hover:px-3 hover:rounded-md hover:peer-placeholder-shown\:scale-100 duration-300">
                                 Project
                             </a>
+                            <a href="#contact" class="hover:bg-navtext hover:text-white hover:px-3 hover:rounded-md duration-300">Contact</a>
                         </ul>
                     </div>
-                    <div @click="open = ! open" class="block md:hidden lg:hidden cursor-pointer">
+                    <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-controls="mobile-menu" aria-label="Toggle section navigation" class="mobile-menu-toggle block md:hidden lg:hidden">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class="w-6 h-6">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                         </svg>
-                    </div>
+                    </button>
                 </div>
-                <div x-show="open" class="bg-white shadow-lg mt-12 py-4 px-4 shadow-md">
-                    <ul class="flex flex-col gap-3 font-bold">
+                <div id="mobile-menu" x-show="open" x-transition.origin.top.right class="mobile-menu" @keydown.escape.window="open = false">
+                    <ul>
                         <li>
-                            <a href="#aboutme"
-                                class="text-gray-800 hover:bg-navtext hover:text-white hover:px-3 hover:rounded-md hover:peer-placeholder-shown\:scale-100 duration-300">
+                            <a href="#aboutme" @click="open = false">
                                 About me</a>
                         </li>
                         <li>
-                            <a href="#experience"
-                                class="text-gray-800 hover:bg-navtext hover:text-white hover:px-3 hover:rounded-md hover:peer-placeholder-shown\:scale-100 duration-300">
+                            <a href="#experience" @click="open = false">
                                 Experience
                             </a>
                         </li>
                         <li>
-                            <a href="#technical-skill"
-                                class="text-gray-800 hover:bg-navtext hover:text-white hover:px-3 hover:rounded-md hover:peer-placeholder-shown\:scale-100 duration-300">
+                            <a href="#technical-skill" @click="open = false">
                                 Skills
                             </a>
                         </li>
                         <li>
-                            <a href="#projects"
-                                class="text-gray-800 hover:bg-navtext hover:text-white hover:px-3 hover:rounded-md hover:peer-placeholder-shown\:scale-100 duration-300">
+                            <a href="#projects" @click="open = false">
                                 Project
                             </a>
                         </li>
+                        <li><a href="#contact" @click="open = false">Contact</a></li>
                     </ul>
                 </div>
             </div>
@@ -118,22 +115,22 @@
                     </div>
                     <div class="flex flex-row gap-4 animate__animated animate__fadeIn">
                         <div>
-                            <a href="https://ph.linkedin.com/in/patrick-mahinay-b9b9a0187">
+                            <a href="https://images.rawpixel.com/image_png_social_square/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdjk4Mi1kMS0xMC5wbmc.png">
                                 <img class="h-8 w-9 lg:h-9 lg:w-13  grayscale hover:cursor-pointer hover:grayscale-0"
-                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/LinkedIn_logo_initials.png/800px-LinkedIn_logo_initials.png"
+                                    src="./assets/linkedin.svg"
                                     alt="Linkedin" />
                             </a>
                         </div>
                         <div>
                             <a href="https://github.com/rams031">
                                 <img class="h-8 w-9 lg:h-9 lg:w-13  grayscale hover:cursor-pointer hover:grayscale-0"
-                                    src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="Github" />
+                                    src="./assets/github.svg" alt="Github" />
                             </a>
                         </div>
                         <div>
                             <a href="https://gitlab.com/patrickmahinay031">
                                 <img class="h-8 w-9 lg:h-9 lg:w-13  grayscale hover:cursor-pointer hover:grayscale-0"
-                                    src="https://cdn4.iconfinder.com/data/icons/logos-and-brands/512/144_Gitlab_logo_logos-512.png"
+                                    src="./assets/gitlab.svg"
                                     alt="Gitlab" />
                             </a>
                         </div>
@@ -161,17 +158,14 @@
                     class="grow flex flex-col lg:flex-col gap-1 items-center justify-center animate__animated animate__fadeIn">
                     <div class="mx-10 flex flex-col gap-5 justify-center items-center">
                         <img class="z-0 bg-cover h-40 w-auto rounded-full shadow-lg" alt="Patrick Mahinay"
-                            src="https://res.cloudinary.com/ddr0lfrjj/image/upload/v1695014414/Portfolio%20Image/IMG_4056_axyif5.jpg" />
+                            src="./assets/personal-photo.jpg" />
                     </div>
                     <div
                         class="flex flex-col gap-2 text-md text-gray-600 font-medium px-10 lg:px-40 text-center rounded-lg p-5">
                                                 <p>
-                            My interest in designing and building applications led me to become a <span class="font-semibold text-transparent bg-clip-text bg-gradient-to-br from-darkslategray
-                                  to-darkcyan">Full Stack Developer</span>. 
-                            I specialize in developing responsive web interfaces and have experience in building server-side 
-                            applications. I also have a basic understanding of color theory and photo editing, 
-                            and I strive to deliver high-quality, cross-device compatible web application
+                            I’m a full stack and backend developer building dependable web and mobile products, APIs, and microservices. My experience spans banking, insurance, e-commerce, and mobile applications, with a focus on thoughtful implementation, reliable integrations, and maintainable code.
                         </p>
+                        <div class="education-note"><span>Education</span><strong>Global Reciprocal Colleges</strong><span> · Bachelor of Science in Information Technology · Caloocan City</span></div>
                         <!-- <p> My interest in designing and developing user
                             interfaces is what drove
                             me to be a <span class="font-semibold text-transparent bg-clip-text bg-gradient-to-br from-darkslategray
@@ -194,110 +188,17 @@
                         </span>
                     </blockquote>
                 </div>
-                <div
-                    class="bg-gray-200 bg-opacity-0 grow flex flex-col gap-4 bg-white rounded-lg shadow-sm text-left px-10 py-10 animate__animated animate__fadeIn">
-                    <div class="text-xl lg:text-2xl text-gray-900 font-bold p-2 rounded">
-                        Front End Development</div>
-                    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                        <div class="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://cdn.icon-icons.com/icons2/2699/PNG/512/reactjs_logo_icon_168875.png"
-                                alt="React" />
-                            <divider></divider>
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">React / React
-                                Native</span>
-                        </div>
-                        <div class="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://w7.pngwing.com/pngs/293/485/png-transparent-tailwind-css-hd-logo-thumbnail.png"
-                                alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Tailwind CSS</span>
-                        </div>
-                        <div class="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://cdn.freebiesupply.com/logos/large/2x/angular-icon-1-logo-svg-vector.svg"
-                                alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Angular JS</span>
-                        </div>
-                        <div class="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://cdn-icons-png.flaticon.com/512/732/732212.png" alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">HTML 5</span>
-                        </div>
-                        <div class="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Typescript_logo_2020.svg/2048px-Typescript_logo_2020.svg.png"
-                                alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Typescript</span></span>
-                        </div>
-                        <div class="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png" alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Bootstrap</span></span>
-                        </div>
-                        <div class="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://mui.com/static/logo.png" alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Material UI</span></span>
-                        </div>
-                        <div class="flex items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://w7.pngwing.com/pngs/413/852/png-transparent-redux-react-logo-javascript-dq-purple-violet-text-thumbnail.png"
-                                alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Redux</span></span>
-                        </div>
-                    </div>
-
-                    <div class="text-xl lg:text-2xl text-gray-900 font-bold px-2 pt-4 pb-2 rounded">
-                        Back End Development
-                    </div>
-                    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="flex grid-col-1 items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://logowik.com/content/uploads/images/mysql8604.logowik.com.webp"
-                                alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">MySql</span>
-                        </div>
-                        <div class="flex grid-col-1 items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://www.svgrepo.com/show/331488/mongodb.svg" alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">MongoDB
-                                <small>(Basics)</small></span>
-                        </div>
-                        <div class="flex grid-col-1 items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://seeklogo.com/images/N/nodejs-logo-FBE122E377-seeklogo.com.png"
-                                alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Nodejs
-                                <small>(Basics)</small></span>
-                        </div>
-                    </div>
-                    <div class="text-xl lg:text-2xl text-gray-900 font-bold p-2 rounded">
-                        Other Tools</div>
-                    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="flex grid-col-1 items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://cdn-icons-png.flaticon.com/512/6124/6124995.png" alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Linux</span>
-                        </div>
-                        <div class="flex grid-col-1 items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png" alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Git</span>
-                        </div>
-                        <div class="flex grid-col-1 items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://qwantum.ru/wp-content/uploads/2023/05/cypress-light.svg"
-                                alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Cypress</span>
-                        </div>
-                        <div class="flex grid-col-1 items-center p-2 text-base font-normal text-gray-900 rounded-lg">
-                            <img class="h-8 w-8 lg:h-10 lg:w-10 cursor-pointer hover:grayscale"
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Circleci-icon-logo.svg/1200px-Circleci-icon-logo.svg.png"
-                                alt="React" />
-                            <span class="ml-3 text-gray-800 text-xs lg:text-sm font-semibold">Circle CI</span>
-                        </div>
-                    </div>
+                <div class="skills-panel animate__animated animate__fadeIn">
+                    <div class="skill-group"><h3>Web &amp; Mobile Development</h3><div class="skill-grid">
+                        <div class="skill-card"><img src="./skills/react.svg" alt=""><span>React</span></div><div class="skill-card"><img src="./skills/react-native.svg" alt=""><span>React Native</span></div><div class="skill-card"><img src="./skills/angular.svg" alt=""><span>Angular <small>(Basics)</small></span></div><div class="skill-card"><img src="./skills/typescript.svg" alt=""><span>TypeScript</span></div><div class="skill-card"><img src="./skills/redux.svg" alt=""><span>Redux</span></div><div class="skill-card"><img src="./skills/tailwind-css.svg" alt=""><span>Tailwind CSS</span></div>
+                    </div></div>
+                    <div class="skill-group"><h3>Backend Development</h3><div class="skill-grid">
+                        <div class="skill-card"><img src="./skills/node-js.svg" alt=""><span>Node.js</span></div><div class="skill-card"><img src="./skills/express-js.svg" alt=""><span>Express.js</span></div><div class="skill-card"><img src="./skills/nestjs.svg" alt=""><span>NestJS</span></div><div class="skill-card"><img src="./skills/php.svg" alt=""><span>PHP <small>(Basics)</small></span></div><div class="skill-card"><img src="./skills/rest-apis.svg" alt=""><span>RESTful APIs</span></div><div class="skill-card"><img src="./skills/microservices.svg" alt=""><span>Microservices</span></div><div class="skill-card"><img src="./skills/kafka.svg" alt=""><span>Kafka</span></div><div class="skill-card"><img src="./skills/postgresql.svg" alt=""><span>PostgreSQL</span></div><div class="skill-card"><img src="./skills/mysql.svg" alt=""><span>MySQL</span></div><div class="skill-card"><img src="./skills/openapi.svg" alt=""><span>Swagger / OpenAPI</span></div>
+                    </div></div>
+                    <div class="skill-group"><h3>Tools &amp; Practices</h3><div class="skill-grid">
+                        <div class="skill-card"><img src="./skills/git.svg" alt=""><span>Git</span></div><div class="skill-card"><img src="./skills/github-gitlab.svg" alt=""><span>GitHub / GitLab</span></div><div class="skill-card"><img src="./skills/trello-jira.svg" alt=""><span>Trello / Jira</span></div><div class="skill-card"><img src="./skills/npm.svg" alt=""><span>NPM</span></div><div class="skill-card"><img src="./skills/linux.svg" alt=""><span>Linux <small>(Basics)</small></span></div><div class="skill-card"><img src="./skills/workbench-dbeaver.svg" alt=""><span>Workbench / DBeaver</span></div><div class="skill-card"><img src="./skills/docker.svg" alt=""><span>Docker</span></div><div class="skill-card"><img src="./skills/sonarqube.svg" alt=""><span>SonarQube</span></div><div class="skill-card"><img src="./skills/agile.svg" alt=""><span>Agile</span></div><div class="skill-card"><img src="./skills/uat-regression.svg" alt=""><span>UAT &amp; Regression Testing</span></div>
+                    </div></div>
+                </div>
         </section>
         <!-- Work Experience  -->
         <section id="experience">
@@ -311,69 +212,11 @@
                         </span>
                     </blockquote>
                 </div>
-                <div class="flex flex-col px-5 lg:px-20 py-5 animate__animated animate__fadeIn">
-                    <div class="flex flex-col bg-white rounded-lg text-left gap-3 p-5">
-                        <div class="text-lg text-gray-900 font-bold">Vertere Inc Global Solutions <small
-                                class="text-lg">(FWD Life Insurance)</small></div>
-                        <div class="text-md font-semibold text-gray-800">Mid Software Engineer </div>
-                        <div class="bg-gray-50 rounded-md p-5 text-gray-800">
-                            <ul>
-                                <li class="text-sm"> - Developed Form, PDF File Generation and Exam Scheduling web modules using React, NextJS, MUI, and Redux.</li>
-                                <li class="text-sm"> - Developed RESTful APIs using Node.js, Typescript and Express JS to support multiple application (Microservices).</li>
-                                <li class="text-sm"> - Followed code standards using SonarQube and applied react atomic-design structure.</li>
-                                <li class="text-sm"> - Followed API security practices by implementing JWT, Helmet.js, rate limiting for API security and efficiency.</li>
-                                <li class="text-gray-800 font-semibold mt-2 text-sm"> Tech Stack: React JS, React
-                                    Native, JavaScript,
-                                    Redux,
-                                    MUI
-                                    Java,
-                                    Node JS.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="flex flex-col bg-white rounded-lg text-left gap-3 p-5">
-                        <div class="text-lg text-gray-900 font-bold">Xypher Solutions Inc <small class="text-lg">(Quezon
-                                City)</small></div>
-                        <div class="text-md font-semibold text-gray-800">Junior Software Engineer </div>
-                        <div class="bg-gray-50 rounded-md p-5 text-gray-800">
-                            <ul>
-                                <li class="text-sm"> - Performed code optimization and maintained code quality.</li>
-                                <li class="text-sm"> - Performed code standard and code based architecture.</li>
-                                <li class="text-sm"> - Performed UI Design and Frontend development.</li>
-                                <li class="text-sm"> - Experience working on agile-oriented environment.</li>
-                                <li class="text-gray-800 font-semibold mt-2 text-sm"> Tech Stack: React JS, React
-                                    Native, JavaScript,
-                                    Redux,
-                                    Tailwind
-                                    CSS,
-                                    Node JS.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="flex flex-col bg-white rounded-lg text-left p-5 gap-3">
-                        <div class="text-xl text-gray-900 font-bold">You Source Inc <small class="text-lg">(Makati
-                                City)</small></div>
-                        <div class="text-md font-semibold text-gray-800">Software Engineer Intern</div>
-                        <div class="bg-gray-50 rounded-md p-5 text-gray-800">
-                            <ul>
-                                <li class="text-sm">- Worked with a team of software developers responsible for
-                                    designing, programming
-                                    and
-                                    unit testing.</li>
-                                <li class="text-sm">- Develop a series of html form that stores information of a end
-                                    user on a web
-                                    server.
-                                </li>
-                                <li class="text-sm">- Performed Unit testing during the development of an application.
-                                </li>
-                                <li class="text-sm">- Experience working in an agile-oriented environment.</li>
-                                <li class="text-gray-800 font-semibold text-sm mt-2">Tech Stack: AngularJS,
-                                    Typescript,Coffee
-                                    Script,
-                                    HTML, CSS</li>
-                            </ul>
-                        </div>
-                    </div>
+                <div class="experience-list animate__animated animate__fadeIn">
+                    <article class="experience-card current-role"><div class="experience-heading"><div><span class="eyebrow">Current role</span><h3>CIMB Bank Philippines · Ascendion</h3><p>Backend Developer <span>· 7 months</span></p></div><span class="role-mark">01</span></div><div class="project-block"><h4>Sentro Portal</h4><p class="project-subtitle">Automated Collection System · Credit Statement Generation System</p><ul><li>Developed and maintained backend microservices for Core Banking in a NestJS monorepo.</li><li>Used Onion Architecture and Kafka for event-driven microservices communication.</li><li>Built RESTful APIs and managed PostgreSQL operations using Kysely ORM and DBeaver.</li><li>Implemented asynchronous queue-based workflows with worker services.</li><li>Integrated Swagger / OpenAPI documentation and testing; supported UAT and regression testing.</li><li>Maintained code quality with SonarQube and developed services in TypeScript.</li></ul><div class="tech-tags"><span>NestJS</span><span>Kafka</span><span>PostgreSQL</span><span>Kysely</span><span>TypeScript</span><span>OpenAPI</span></div></div></article>
+                    <article class="experience-card"><div class="experience-heading"><div><h3>FWD Life Insurance Philippines · Vertere Global Solutions</h3><p>Systems Developer S2 (Full Stack Developer) <span>· 1 year 8 months</span></p></div><span class="role-mark">02</span></div><div class="project-block"><h4>Smart Recruitment Tool</h4><ul><li>Built form, PDF generation, and exam scheduling modules using React, Next.js, MUI, and Redux.</li><li>Developed REST APIs with Node.js, TypeScript, and Express.js for a multi-application microservice setup.</li><li>Applied JWT, Helmet.js, and rate limiting to strengthen API security and efficiency.</li></ul></div><div class="project-block"><h4>GInsure FWD Payment Portal</h4><ul><li>Developed modules and UI enhancements for React Native Expo mobile app integration.</li><li>Followed TypeScript and SonarQube code standards.</li><li>Collaborated on DragonPay payment API integration under senior developer supervision.</li></ul><div class="tech-tags"><span>React</span><span>Next.js</span><span>React Native Expo</span><span>Node.js</span><span>Express.js</span><span>Redux</span></div></div></article>
+                    <article class="experience-card"><div class="experience-heading"><div><h3>Xypher Solutions Inc</h3><p>Junior Software Engineer (Full Stack Developer) <span>· 2 years</span></p></div><span class="role-mark">03</span></div><div class="project-block"><h4>Hype · Ride Hailing Mobile Application</h4><ul><li>Developed app modules and navigation using React Native Expo.</li><li>Integrated Google Maps API location-based features with the team.</li><li>Resolved major bugs and supported production releases.</li><li>Integrated APIs with Axios, including data flow, authentication, and error handling.</li></ul></div><div class="project-block"><h4>e-Palenke · E-Commerce System</h4><ul><li>Built an online ordering platform for product discovery, order management, and purchases.</li><li>Developed reusable responsive UI components using React.js.</li><li>Built REST APIs using Node.js and Express.js and implemented product, cart, checkout, and user authentication functionality.</li></ul><div class="tech-tags"><span>React</span><span>React Native Expo</span><span>Node.js</span><span>Express.js</span><span>Axios</span><span>Google Maps API</span></div></div></article>
+                    <article class="experience-card"><div class="experience-heading"><div><h3>You Source Inc</h3><p>Software Engineer Intern <span>· 4 months</span></p></div><span class="role-mark">04</span></div><div class="project-block"><h4>Carelever · Web Application</h4><ul><li>Developed medical forms, examination, and file generation modules under a senior developer’s supervision.</li><li>Worked with AngularJS and CoffeeScript and performed basic unit testing using Rails.</li></ul></div></article>
                 </div>
             </div>
         </section>
@@ -576,26 +419,8 @@
 </html>
 
 <script>
-    var scrollView = 0;
-
-    window.onscroll = function () {
-        console.log("window.pageYOffset", window.pageYOffset)
-        if (scrollView > window.pageYOffset && window.pageYOffset < 550) {
-            console.log("scrolling up");
-            document.getElementById("navbar").style.height = "50px"
-        } else if (scrollView < window.pageYOffset) {
-            console.log("scrolling down");
-            document.getElementById("navbar").style.height = "0"
-        }
-        return scrollView = window.pageYOffset
-    };
-
     function load() {
         alert("Page is loaded");
     }
 
-    function scrollFunction() {
-        if (document.body.scrollTop > 80 || document.documentElement.scrollTop > 80) return document.getElementById("navbar").style.display = "none";
-        return document.getElementById("navbar").style.display = "flex";
-    }
 </script>
