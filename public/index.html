@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1520">
     <meta name="description"
         content="Patrick Mahinay - Software Engineer with a Bachelor's degree in Information Technology. Explore my skills and expertise in software development.">
     <meta name="robots" content="follow, index">
@@ -49,7 +50,7 @@
             <div x-data="{ open: false }">
                 <div id="navbar"
                     class="flex flex-row fixed z-50 inset-x-0 top-0 justify-between px-20 transition-[height] h-[50px] duration-300 overflow-hidden items-center px-5 shadow bg-navbar animate__animated animate__slideInDown">
-                    <div class="text-navtext text-2xl font-bold tracking-wide">PatrickG.</div>
+                    <div class="text-navtext text-2xl font-bold tracking-wide">PatrickMahinay</div>
                     <div x-show="!open" class="text-navtext text-sm font-bold tracking-wide hidden md:block lg:block">
                         <ul class="flex flex-row gap-6 cursor-pointer">
                             <a href="#aboutme"
@@ -78,7 +79,7 @@
                         </svg>
                     </button>
                 </div>
-                <div id="mobile-menu" x-show="open" x-transition.origin.top.right class="mobile-menu" @keydown.escape.window="open = false">
+                <div id="mobile-menu" x-cloak x-show="open" x-transition.origin.top.right class="mobile-menu" @keydown.escape.window="open = false">
                     <ul>
                         <li>
                             <a href="#aboutme" @click="open = false">
@@ -153,19 +154,39 @@
                         </span>
                     </blockquote>
                 </div>
-                <div
-                    class="grow flex flex-col lg:flex-col gap-1 items-center justify-center animate__animated animate__fadeIn">
-                    <div class="mx-10 flex flex-col gap-5 justify-center items-center">
-                        <img class="z-0 bg-cover h-40 w-auto rounded-full shadow-lg" alt="Patrick Mahinay"
-                            src="./assets/personal-photo.jpg" />
+                <div class="about-panel animate__animated animate__fadeIn">
+                    <div class="about-photo-wrap">
+                        <img class="about-photo" alt="Patrick Mahinay" src="./assets/personal-photo.jpg" />
                     </div>
-                    <div
-                        class="flex flex-col gap-2 text-md text-gray-600 font-medium px-10 lg:px-40 text-center rounded-lg p-5">
-                                                <p>
-                            I’m a full stack and backend developer building dependable web and mobile products, APIs, and microservices. My experience spans banking, insurance, e-commerce, and mobile applications, with a focus on thoughtful implementation, reliable integrations, and maintainable code.
-                        </p>
-                        <div class="education-note"><span>Education</span><strong>Global Reciprocal Colleges</strong><span> · Bachelor of Science in Information Technology · Caloocan City</span></div>
+                    <div class="about-copy">
+                        <p class="about-lead">I’m a <span class="about-highlight">full stack and backend developer</span>
+                            building dependable web and mobile products, APIs, and microservices.</p>
+                        <p class="about-body">My experience spans banking, insurance, e-commerce, and mobile
+                            applications, with a focus on thoughtful implementation, reliable integrations, and
+                            maintainable code.</p>
+                        <div class="about-chips">
+                            <span>Full Stack</span>
+                            <span>Backend &amp; APIs</span>
+                            <span>Microservices</span>
+                            <span>Web &amp; Mobile</span>
+                            <span>Reliable Integrations</span>
+                        </div>
                     </div>
+                </div>
+                <div class="edu-card animate__animated animate__fadeIn">
+                    <div class="edu-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4.26 10.147a60.436 60.436 0 0 0-.491 6.347A48.627 48.627 0 0 1 12 20.904a48.627 48.627 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.57 50.57 0 0 0-2.658-.813A59.905 59.905 0 0 1 12 3.493a59.902 59.902 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
+                        </svg>
+                    </div>
+                    <div class="edu-body">
+                        <span class="edu-label">Education</span>
+                        <strong class="edu-school">Global Reciprocal Colleges</strong>
+                        <span class="edu-degree">Bachelor of Science in Information Technology</span>
+                    </div>
+                    <span class="edu-location">Caloocan City</span>
                 </div>
             </div>
         </section>
@@ -180,15 +201,47 @@
                     </blockquote>
                 </div>
                 <div class="skills-panel animate__animated animate__fadeIn">
-                    <div class="skill-group"><h3>Web &amp; Mobile Development</h3><div class="skill-grid">
-                        <div class="skill-card"><img src="./skills/react.svg" alt=""><span>React</span></div><div class="skill-card"><img src="./skills/react-native.svg" alt=""><span>React Native</span></div><div class="skill-card"><img src="./skills/angular.svg" alt=""><span>Angular <small>(Basics)</small></span></div><div class="skill-card"><img src="./skills/typescript.svg" alt=""><span>TypeScript</span></div><div class="skill-card"><img src="./skills/redux.svg" alt=""><span>Redux</span></div><div class="skill-card"><img src="./skills/tailwind-css.svg" alt=""><span>Tailwind CSS</span></div>
-                    </div></div>
-                    <div class="skill-group"><h3>Backend Development</h3><div class="skill-grid">
-                        <div class="skill-card"><img src="./skills/node-js.svg" alt=""><span>Node.js</span></div><div class="skill-card"><img src="./skills/express-js.svg" alt=""><span>Express.js</span></div><div class="skill-card"><img src="./skills/nestjs.svg" alt=""><span>NestJS</span></div><div class="skill-card"><img src="./skills/php.svg" alt=""><span>PHP <small>(Basics)</small></span></div><div class="skill-card"><img src="./skills/rest-apis.svg" alt=""><span>RESTful APIs</span></div><div class="skill-card"><img src="./skills/microservices.svg" alt=""><span>Microservices</span></div><div class="skill-card"><img src="./skills/kafka.svg" alt=""><span>Kafka</span></div><div class="skill-card"><img src="./skills/postgresql.svg" alt=""><span>PostgreSQL</span></div><div class="skill-card"><img src="./skills/mysql.svg" alt=""><span>MySQL</span></div><div class="skill-card"><img src="./skills/openapi.svg" alt=""><span>Swagger / OpenAPI</span></div>
-                    </div></div>
-                    <div class="skill-group"><h3>Tools &amp; Practices</h3><div class="skill-grid">
-                        <div class="skill-card"><img src="./skills/git.svg" alt=""><span>Git</span></div><div class="skill-card"><img src="./skills/github-gitlab.svg" alt=""><span>GitHub / GitLab</span></div><div class="skill-card"><img src="./skills/trello-jira.svg" alt=""><span>Trello / Jira</span></div><div class="skill-card"><img src="./skills/npm.svg" alt=""><span>NPM</span></div><div class="skill-card"><img src="./skills/linux.svg" alt=""><span>Linux <small>(Basics)</small></span></div><div class="skill-card"><img src="./skills/workbench-dbeaver.svg" alt=""><span>Workbench / DBeaver</span></div><div class="skill-card"><img src="./skills/docker.svg" alt=""><span>Docker</span></div><div class="skill-card"><img src="./skills/sonarqube.svg" alt=""><span>SonarQube</span></div><div class="skill-card"><img src="./skills/agile.svg" alt=""><span>Agile</span></div><div class="skill-card"><img src="./skills/uat-regression.svg" alt=""><span>UAT &amp; Regression Testing</span></div>
-                    </div></div>
+                    <div class="skill-group">
+                        <h3>Web &amp; Mobile Development <span class="skill-count">6</span></h3>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><img src="./skills/react.svg" alt="">React</span>
+                            <span class="skill-chip"><img src="./skills/react-native.svg" alt="">React Native</span>
+                            <span class="skill-chip"><img src="./skills/angular.svg" alt="">Angular <small>(Basics)</small></span>
+                            <span class="skill-chip"><img src="./skills/typescript.svg" alt="">TypeScript</span>
+                            <span class="skill-chip"><img src="./skills/redux.svg" alt="">Redux</span>
+                            <span class="skill-chip"><img src="./skills/tailwind-css.svg" alt="">Tailwind CSS</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Backend Development <span class="skill-count">10</span></h3>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><img src="./skills/node-js.svg" alt="">Node.js</span>
+                            <span class="skill-chip"><img src="./skills/express-js.svg" alt="">Express.js</span>
+                            <span class="skill-chip"><img src="./skills/nestjs.svg" alt="">NestJS</span>
+                            <span class="skill-chip"><img src="./skills/php.svg" alt="">PHP <small>(Basics)</small></span>
+                            <span class="skill-chip"><img src="./skills/rest-apis.svg" alt="">RESTful APIs</span>
+                            <span class="skill-chip"><img src="./skills/microservices.svg" alt="">Microservices</span>
+                            <span class="skill-chip"><img src="./skills/kafka.svg" alt="">Kafka</span>
+                            <span class="skill-chip"><img src="./skills/postgresql.svg" alt="">PostgreSQL</span>
+                            <span class="skill-chip"><img src="./skills/mysql.svg" alt="">MySQL</span>
+                            <span class="skill-chip"><img src="./skills/openapi.svg" alt="">Swagger / OpenAPI</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Tools &amp; Practices <span class="skill-count">10</span></h3>
+                        <div class="skill-chips">
+                            <span class="skill-chip"><img src="./skills/git.svg" alt="">Git</span>
+                            <span class="skill-chip"><img src="./skills/github-gitlab.svg" alt="">GitHub / GitLab</span>
+                            <span class="skill-chip"><img src="./skills/trello-jira.svg" alt="">Trello / Jira</span>
+                            <span class="skill-chip"><img src="./skills/npm.svg" alt="">NPM</span>
+                            <span class="skill-chip"><img src="./skills/linux.svg" alt="">Linux <small>(Basics)</small></span>
+                            <span class="skill-chip"><img src="./skills/workbench-dbeaver.svg" alt="">Workbench / DBeaver</span>
+                            <span class="skill-chip"><img src="./skills/docker.svg" alt="">Docker</span>
+                            <span class="skill-chip"><img src="./skills/sonarqube.svg" alt="">SonarQube</span>
+                            <span class="skill-chip"><img src="./skills/agile.svg" alt="">Agile</span>
+                            <span class="skill-chip"><img src="./skills/uat-regression.svg" alt="">UAT &amp; Regression Testing</span>
+                        </div>
+                    </div>
                 </div>
         </section>
         <!-- Work Experience  -->
@@ -367,7 +420,7 @@
                     </div>
                     <div class="flex flex-col items-center">
                         <div class="font-semibold">Email</div>
-                        <div>Patrickmahinay031@gmail.com</div>
+                        <a class="contact-value" href="mailto:Patrickmahinay031@gmail.com">Patrickmahinay031@gmail.com</a>
                     </div>
                 </div>
                 <div class="flex flex-col items-center gap-5">
@@ -380,7 +433,7 @@
                     </div>
                     <div class="flex flex-col items-center">
                         <div class="font-semibold">Contact</div>
-                        <div>+639951373988</div>
+                        <a class="contact-value" href="tel:+639951373988">+639951373988</a>
                     </div>
                 </div>
                 <div class="flex flex-col items-center gap-5">
